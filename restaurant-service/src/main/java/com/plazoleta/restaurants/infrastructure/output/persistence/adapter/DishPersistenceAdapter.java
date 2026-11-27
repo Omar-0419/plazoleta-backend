@@ -7,6 +7,8 @@ import com.plazoleta.restaurants.infrastructure.output.persistence.repository.Di
 
 import org.springframework.stereotype.Component;
 
+import java.util.Optional;
+
 @Component
 public class DishPersistenceAdapter implements DishRepositoryPort {
 
@@ -48,5 +50,11 @@ public class DishPersistenceAdapter implements DishRepositoryPort {
                 entity.getRestaurantId(),
                 entity.getActive()
         );
+    }
+
+    @Override
+    public Optional<Dish> findById(Long id) {
+        return dishJpaRepository.findById(id)
+                .map(this::mapToDomain);
     }
 }

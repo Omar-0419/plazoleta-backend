@@ -1,3 +1,4 @@
+
 package com.plazoleta.restaurants.infrastructure.output.persistence.adapter;
 
 import com.plazoleta.restaurants.domain.model.Restaurant;
@@ -18,7 +19,6 @@ public class RestaurantPersistenceAdapter implements RestaurantRepositoryPort {
 
     @Override
     public Restaurant save(Restaurant restaurant) {
-
         RestaurantEntity entity = new RestaurantEntity();
 
         entity.setName(restaurant.getName());
@@ -49,5 +49,11 @@ public class RestaurantPersistenceAdapter implements RestaurantRepositoryPort {
     @Override
     public boolean existsById(Long id) {
         return restaurantJpaRepository.existsById(id);
+    }
+
+    @Override
+    public boolean existsByIdAndOwnerId(Long restaurantId, Long ownerId) {
+        return restaurantJpaRepository.existsByIdAndOwnerId(
+                restaurantId, ownerId);
     }
 }

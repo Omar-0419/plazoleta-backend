@@ -1,4 +1,3 @@
-
 package com.plazoleta.users.infrastructure.config;
 
 import com.plazoleta.users.infrastructure.output.security.JwtAuthenticationFilter;
@@ -36,46 +35,39 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)
                 .httpBasic(AbstractHttpConfigurer::disable)
-
-                .exceptionHandling(exception ->
-                        exception.authenticationEntryPoint(
+                .exceptionHandling(exception
+                        -> exception.authenticationEntryPoint(
                                 new HttpStatusEntryPoint(
                                         HttpStatus.UNAUTHORIZED
                                 )
                         )
                 )
-
-                .sessionManagement(session ->
-                        session.sessionCreationPolicy(
+                .sessionManagement(session
+                        -> session.sessionCreationPolicy(
                                 SessionCreationPolicy.STATELESS
                         )
                 )
-
                 .authorizeHttpRequests(auth -> auth
-
                         .requestMatchers(
                                 "/api/v1/auth/login"
                         ).permitAll()
-
                         .requestMatchers(
                                 "/api/v1/users/*/role"
                         ).permitAll()
-
                         .requestMatchers(
                                 "/error"
                         ).permitAll()
-
                         .requestMatchers(
                                 "/api/v1/owners"
                         ).hasRole("ADMIN")
-
                         .requestMatchers(
                                 "/api/v1/employees"
                         ).hasRole("OWNER")
-
+                        .requestMatchers(
+                                "/api/v1/customers"
+                        ).hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
-
                 .addFilterBefore(
                         jwtAuthenticationFilter,
                         UsernamePasswordAuthenticationFilter.class
